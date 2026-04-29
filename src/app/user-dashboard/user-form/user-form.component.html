@@ -1,0 +1,58 @@
+<div class="form-container">
+  <h2 class="form-title">Add New User</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate autocomplete="off">
+    <div class="form-group">
+      <label class="form-label" for="name"> Full Name <span class="required">*</span> </label>
+      <input
+        id="name"
+        type="text"
+        class="form-input"
+        [class.input-error]="nameCtrl.invalid && nameCtrl.touched"
+        formControlName="name"
+        placeholder="Enter full name"
+      />
+      <div class="error-msg" *ngIf="nameCtrl.invalid && nameCtrl.touched">
+        <span *ngIf="nameCtrl.errors?.['required']">Name is required.</span>
+        <span *ngIf="nameCtrl.errors?.['minlength']"> Name must be at least 2 characters. </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="email"> Email Address <span class="required">*</span> </label>
+      <input
+        id="email"
+        type="email"
+        class="form-input"
+        [class.input-error]="emailCtrl.invalid && emailCtrl.touched"
+        formControlName="email"
+        placeholder="Enter email address"
+      />
+      <div class="error-msg" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+        <span *ngIf="emailCtrl.errors?.['required']">Email is required.</span>
+        <span *ngIf="emailCtrl.errors?.['email']"> Please enter a valid email address. </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="role"> Role <span class="required">*</span> </label>
+      <select
+        id="role"
+        class="form-input"
+        [class.input-error]="roleCtrl.invalid && roleCtrl.touched"
+        formControlName="role"
+      >
+        <option value="" disabled>-- Select a role --</option>
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+      <div class="error-msg" *ngIf="roleCtrl.invalid && roleCtrl.touched">
+        <span *ngIf="roleCtrl.errors?.['required']">Role is required.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn-submit">Add User</button>
+    </div>
+  </form>
+</div>
